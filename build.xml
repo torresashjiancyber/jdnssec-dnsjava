@@ -53,8 +53,18 @@
     </target>
 
     <target name="bundle" description="Creates an OSGi bundle" depends="jar">
-        <get src="http://www.aqute.biz/repo/biz/aQute/bnd/0.0.384/bnd-0.0.384.jar"
+        <!-- Download bnd.jar from Maven Central over HTTPS with integrity verification -->
+        <get src="https://repo1.maven.org/maven2/biz/aQute/bnd/0.0.384/bnd-0.0.384.jar"
              dest="${build_dir}/bnd.jar"/>
+        <checksum file="${build_dir}/bnd.jar"
+                  algorithm="SHA1"
+                  property="9204c9be3a6afc58880d1786bf23f49c08d19f85"
+                  verifyproperty="checksum.matches"/>
+        <fail message="Checksum verification failed for bnd.jar">
+            <condition>
+                <isfalse value="${checksum.matches}"/>
+            </condition>
+        </fail>
         <taskdef resource="aQute/bnd/ant/taskdef.properties"
                  classpath="${build_dir}/bnd.jar"/> 
         <echo file="${dist_dir}/dnsjava-${version}.bnd" append="false">
